@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { api, fmtDate } from '../api.js';
 import { Section, Stars, Labels, Aspects, Src, Modal, CaseChip, Empty } from '../ui.jsx';
+import { FeatureHead } from '../ui.jsx';
 
 export default function Reviews({ state, act, openOrder }) {
   const [f, setF] = useState('all');
@@ -14,13 +15,7 @@ export default function Reviews({ state, act, openOrder }) {
   );
   return (
     <div className="page">
-      <div className="page-head">
-        <div>
-          <h1>Reviews</h1>
-          <p className="muted">Labels are computed from order records, never typed in. Hover a label to see what it proves and what it does not.</p>
-        </div>
-        <button className="btn" onClick={() => setAddOpen(true)}>+ Add review from chat</button>
-      </div>
+      <FeatureHead id="reviews"><button className="btn" onClick={() => setAddOpen(true)}>+ Add review from chat</button></FeatureHead>
       <div className="row between wrap gap">
         <div className="tabs">
           {[['all', 'All'], ['complaints', '≤3★'], ['confirmed', 'Buyer-confirmed'], ['seller', 'Seller-entered'], ['unlinked', 'Not order-linked']].map(([k, l]) => (

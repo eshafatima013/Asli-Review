@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { api, fmtTime, fullLink } from '../api.js';
 import { Section, Stars, Aspects, Src, CaseChip } from '../ui.jsx';
+import { FeatureHead } from '../ui.jsx';
 
 const COLS = ['open', 'proposed', 'action_taken', 'unconfirmed', 'resolved'];
 
@@ -8,16 +9,10 @@ export default function Cases({ state, act, openOrder }) {
   const m = state.caseMetrics;
   return (
     <div className="page">
-      <div className="page-head">
-        <div>
-          <h1>Complaint cases · ResolutionLoop</h1>
-          <p className="muted">A complaint is not finished because you replied. It is resolved only when the buyer confirms. The original review always stays visible.</p>
-        </div>
-        <div className="kpi-mini">
+      <FeatureHead id="cases"><div className="kpi-mini">
           <b>{m.confirmationRate ?? '—'}%</b>
           <span className="tiny muted">buyer-confirmed resolved, of cases with action taken</span>
-        </div>
-      </div>
+        </div></FeatureHead>
       <div className="kanban">
         {COLS.map((col) => {
           const items = state.cases.filter((c) => c.status === col);

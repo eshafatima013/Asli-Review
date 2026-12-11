@@ -48,6 +48,14 @@ One connected loop: **order evidence → honest review → AI pattern → owner-
 
 ---
 
+## Finding your way around the app
+
+Open the app and you land on **Start here**: one card per feature with a one-line explanation, a **▶ Guided demo** (11 steps that walk through the whole story and click-path), and **Built on AWS** (diagram + which service does what). The left menu lists the features by number:
+
+1. Orders & proof (AsliProof) · 2. Verified reviews · 3. ExpectationGap · 4. CODShield · 5. BatchWatch · 6. FairFeedback · 7. Complaint cases (ResolutionLoop) · 8. Approvals · 9. Public trust page
+
+Every feature page starts with what it does and which AWS services it runs on.
+
 ## AWS architecture
 
 ```mermaid

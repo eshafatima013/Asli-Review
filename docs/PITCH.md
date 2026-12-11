@@ -1,7 +1,7 @@
 # AsliReview · 3-minute pitch script
 
 Timings are cumulative. **[DO]** = what to click. Rehearse once with **Reset demo** first.
-Before you start: open the app on **Overview**, and keep the **Public trust page** open in a second tab.
+Before you start: open the app on **Start here** (or press **▶ Guided demo** and just follow the steps), and keep the **Public trust page** open in a second tab.
 
 ---
 
@@ -24,14 +24,15 @@ Before you start: open the app on **Overview**, and keep the **Public trust page
 > Claude on Amazon Bedrock understood it: plus fabric, minus fit, tight."
 
 ### 1:30 – 2:05 · ExpectationGap: from complaints to a product insight
-**[DO]** Back to the dashboard → **Insights**.
+**[DO]** Left menu → **3 · ExpectationGap**.
 > "The listing promised *'Relaxed fit, true to size'*. Verified buyers say otherwise: **7 of 10 size-M reviewers say it's tight**, with their quotes. The count is done by code; the AI reads the language.
+> **[DO]** Menu items **5 · BatchWatch** and **6 · FairFeedback**.
 > BatchWatch also caught that **batch B-08** has stitching complaints on 5 of 13 orders, and zero in the other batch. FairFeedback flags that the seller's self-entered reviews average 5 stars versus 3.7 from invitations: selective collection."
 
 **[DO]** **Suggest with AI** → **Update listing** → **Confirm issue & turn on CODShield**.
 
 ### 2:05 – 2:35 · CODShield: stop the next return
-**[DO]** **Orders → + New order** (K12, size M) → **Create order**.
+**[DO]** Menu **4 · CODShield** → **Test order, size M**.
 > "A new size-M order comes in, and CODShield flags it immediately. It drafts a polite Roman Urdu message asking the buyer to confirm their measurements **before** dispatch."
 
 **[DO]** **Approvals** → **Approve & send**. Point at the simulated buyer phone.

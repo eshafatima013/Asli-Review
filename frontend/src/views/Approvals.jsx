@@ -1,18 +1,13 @@
 import React, { useEffect, useState } from 'react';
 import { api, fmtTime, withLink, DRAFT_TYPE } from '../api.js';
 import { Section, Src, Empty } from '../ui.jsx';
+import { FeatureHead } from '../ui.jsx';
 
 export default function Approvals({ state, act, showPhone }) {
   const invites = state.drafts.filter((d) => d.type === 'invite').length;
   return (
     <div className="page">
-      <div className="page-head">
-        <div>
-          <h1>Approvals</h1>
-          <p className="muted">AI drafts, you decide. Nothing reaches a buyer until you press Send. WhatsApp is <b>simulated</b> in this demo: messages appear in the buyer phone panel, not on a real number.</p>
-        </div>
-        {invites > 1 && <button className="btn" onClick={() => act(() => api('/drafts/send-all', { method: 'POST', body: { type: 'invite' } }), `${invites} invitations sent`)}>Send all {invites} review invitations</button>}
-      </div>
+      <FeatureHead id="approvals">{invites > 1 && <button className="btn" onClick={() => act(() => api('/drafts/send-all', { method: 'POST', body: { type: 'invite' } }), `${invites} invitations sent`)}>Send all {invites} review invitations</button>}</FeatureHead>
       {!state.drafts.length && <Empty>Nothing waiting for approval.</Empty>}
       <div className="drafts">
         {state.drafts.map((d) => <Draft key={d.id} d={d} act={act} showPhone={showPhone} />)}

@@ -28,11 +28,25 @@ function staticDemo() {
   };
 }
 
+// Normal build talks to the real API, so the in-browser router is never bundled.
+function noBrowserRouter() {
+  return {
+    name: 'aslireview-no-browser-router',
+    enforce: 'pre',
+    resolveId(source) {
+      return source.endsWith('backend/src/router.js') ? '\0router-stub' : null;
+    },
+    load(id) {
+      return id === '\0router-stub' ? 'export const handle = null;' : null;
+    },
+  };
+}
+
 export default defineConfig(({ mode }) => {
   const isStatic = mode === 'static';
   return {
     base: isStatic ? './' : '/',
-    plugins: [react(), ...(isStatic ? [staticDemo()] : [])],
+    plugins: [react(), ...(isStatic ? [staticDemo()] : [noBrowserRouter()])],
     define: isStatic ? { 'process.env': '{"AI_MODE":"offline"}', 'import.meta.env.VITE_STATIC': 'true' } : {},
     server: { proxy: { '/api': 'http://localhost:8787' } },
   };

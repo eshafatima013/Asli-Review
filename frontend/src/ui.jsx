@@ -100,3 +100,30 @@ export function Bar({ value, max = 100, tone = '' }) {
     </div>
   );
 }
+
+import { FEATURE, AWS } from './features.js';
+
+export const AwsChip = ({ id }) => (
+  <a className="aws-chip" href="#/aws" title={AWS[id]?.job} style={{ borderColor: AWS[id]?.color, color: AWS[id]?.color }}>
+    AWS · {id}
+  </a>
+);
+
+// Header used on every feature page: what it is, in one line, and which AWS services do the work.
+export function FeatureHead({ id, children }) {
+  const f = FEATURE[id];
+  return (
+    <div className="feature-head">
+      <div className="fh-icon">{f.icon}</div>
+      <div className="grow">
+        <h1>{f.name} <span className="fh-alias">{f.alias}</span></h1>
+        <p>{f.what}</p>
+        <div className="row gap wrap fh-aws">
+          <span className="tiny muted">Runs on:</span>
+          {f.aws.map((a) => <AwsChip key={a} id={a} />)}
+        </div>
+      </div>
+      {children && <div className="row gap">{children}</div>}
+    </div>
+  );
+}

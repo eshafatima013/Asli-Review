@@ -2,21 +2,30 @@ import React, { useEffect, useState } from 'react';
 import { api } from '../api.js';
 import { Section, Src, Bar, Empty, toast } from '../ui.jsx';
 
-export default function Insights({ state, act }) {
+import { FeatureHead } from '../ui.jsx';
+
+export function GapPage({ state, act }) {
   return (
     <div className="page">
-      <div className="page-head">
-        <div>
-          <h1>Insights</h1>
-          <p className="muted">ExpectationGap compares what each listing promised with what verified buyers report. Code counts; AI reads the language and suggests wording. You decide.</p>
-        </div>
-      </div>
+      <FeatureHead id="gap" />
       {state.gap.filter((g) => g.n).map((g) => <GapCard key={g.productId} g={g} state={state} act={act} />)}
-      <div className="grid-2">
-        <BatchWatch state={state} />
-        <Fair state={state} act={act} />
-      </div>
       <PeopleLikeMe state={state} />
+    </div>
+  );
+}
+export function BatchPage({ state }) {
+  return (
+    <div className="page">
+      <FeatureHead id="batch" />
+      <BatchWatch state={state} />
+    </div>
+  );
+}
+export function FairPage({ state, act }) {
+  return (
+    <div className="page">
+      <FeatureHead id="fair" />
+      <Fair state={state} act={act} />
     </div>
   );
 }

@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { api, fmtDate, rs, STATUS } from '../api.js';
 import { Section, Modal, toast } from '../ui.jsx';
+import { FeatureHead } from '../ui.jsx';
 
 export default function Orders({ state, openOrder, act }) {
   const [tab, setTab] = useState('all');
@@ -15,16 +16,10 @@ export default function Orders({ state, openOrder, act }) {
   const count = (s) => state.orders.filter((o) => (s === 'flagged' ? o.shield : o.status === s)).length;
   return (
     <div className="page">
-      <div className="page-head">
-        <div>
-          <h1>Orders · AsliProof</h1>
-          <p className="muted">Each order keeps its own evidence chain: what the buyer was shown, packing photo, delivery source, review and resolution.</p>
-        </div>
-        <div className="row gap">
+      <FeatureHead id="orders">
           <button className="btn ghost" onClick={() => setImportOpen(true)}>Import CSV</button>
           <button className="btn" onClick={() => setNewOpen(true)}>+ New order</button>
-        </div>
-      </div>
+      </FeatureHead>
       <div className="row between wrap gap">
         <div className="tabs">
           {['all', 'placed', 'packed', 'dispatched', 'delivered', 'flagged'].map((s) => (

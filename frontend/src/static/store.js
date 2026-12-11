@@ -4,7 +4,12 @@ const COLLECTIONS = ['settings', 'products', 'orders', 'reviews', 'cases', 'issu
 const KEY = 'aslireview-demo-db';
 
 class BrowserStore {
-  constructor() { this.data = null; this.timer = null; }
+  constructor() {
+    this.data = null;
+    this.timer = null;
+    // Another tab (e.g. the buyer's review link) changed the data: reload it.
+    if (typeof window !== 'undefined') window.addEventListener('storage', (e) => { if (e.key === KEY) this.data = null; });
+  }
   _load() {
     if (this.data) return;
     try { this.data = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch { this.data = {}; }

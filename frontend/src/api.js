@@ -1,3 +1,4 @@
+export const STATIC = !!import.meta.env.VITE_STATIC;
 export async function api(path, { method = 'GET', body } = {}) {
   if (import.meta.env.VITE_STATIC) {
     // Static demo: run the backend router right here in the browser.
