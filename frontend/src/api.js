@@ -1,4 +1,15 @@
 export async function api(path, { method = 'GET', body } = {}) {
+  if (import.meta.env.VITE_STATIC) {
+    // Static demo: run the backend router right here in the browser.
+    globalThis.Buffer ??= {
+      from: (str) => ({ toString: () => btoa(String.fromCharCode(...new TextEncoder().encode(String(str)))) }),
+    };
+    const { handle } = await import('../../backend/src/router.js');
+    const [p, qs] = path.split('?');
+    const r = await handle({ method, path: `/api${p}`, query: Object.fromEntries(new URLSearchParams(qs || '')), body: body ? JSON.parse(JSON.stringify(body)) : {} });
+    if (r.status >= 400) throw new Error(r.body?.error || `Request failed (${r.status})`);
+    return r.body;
+  }
   const res = await fetch(`/api${path}`, {
     method,
     headers: body ? { 'content-type': 'application/json' } : undefined,

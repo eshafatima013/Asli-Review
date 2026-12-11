@@ -110,7 +110,7 @@ function OwnerApp({ hash }) {
           <span className={`pill ai ${state.ai.mode}`} title={state.ai.lastError || (state.ai.mode === 'bedrock' ? `Model: ${state.ai.model} (${state.ai.region})` : 'Rules engine for Roman Urdu / Urdu / English')}>
             AI: {state.ai.mode === 'bedrock' ? 'Claude on Amazon Bedrock' : 'offline rules'}
           </span>
-          <span className="pill store" title="Where records and photos are stored">{state.storage === 'dynamodb' ? 'DynamoDB' : 'Local file'} · {state.photoStorage === 's3' ? 'S3 photos' : 'inline photos'}</span>
+          <span className="pill store" title="Where records and photos are stored">{state.storage === 'dynamodb' ? 'DynamoDB' : state.storage === 'local-file' ? 'Local file' : 'Browser demo'} · {state.photoStorage === 's3' ? 'S3 photos' : 'inline photos'}</span>
           <a className="btn ghost sm" href="#/trust" target="_blank" rel="noreferrer">Public trust page ↗</a>
           <button className="btn ghost sm" onClick={() => setPhoneOpen((v) => !v)}>{phoneOpen ? 'Hide' : 'Show'} buyer phone</button>
           <button className="btn ghost sm" onClick={() => window.confirm('Reset all demo data?') && act(() => api('/demo/reset', { method: 'POST' }), 'Demo data reset')}>

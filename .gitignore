@@ -6,3 +6,4 @@ samconfig.toml
 .env
 *.log
 .DS_Store
+dist-static/

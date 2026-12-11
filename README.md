@@ -150,3 +150,16 @@ docs/      submission text and pitch script
 
 ## Built during the hackathon
 All code was written during GIKI AWSome Build Hackathon 1.0 (11–12 Dec 2026). The storage layer, Lambda/local server wrapper and deploy template follow the pattern of our StitchFlow project, also written during this hackathon. The demo numbers are synthetic and are not evidence of real-world impact.
+
+## Live demo (GitHub Pages)
+
+A self-contained browser build runs the same backend router in the page, with the
+offline Roman Urdu rules engine and demo data kept in your browser's localStorage
+(press "Reset demo" to start over). Build it with:
+
+```
+npm --prefix frontend ci && npm --prefix frontend run build:static   # -> frontend/dist-static
+```
+
+The `gh-pages` branch holds this build. The full AWS version (Lambda, DynamoDB, S3,
+CloudFront, Claude on Bedrock) deploys with `scripts/deploy.sh`.
