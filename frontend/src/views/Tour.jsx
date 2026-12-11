@@ -19,7 +19,9 @@ export function tourSteps(state) {
   ];
 }
 
-export default function Tour({ state, step, setStep, onClose, go, openOrder }) {
+const TIMES = ['0:00', '0:15', '0:30', '0:50', '1:10', '1:30', '1:50', '2:05', '2:20', '2:35', '2:50'];
+
+export default function Tour({ state, step, setStep, go, openOrder }) {
   const steps = tourSteps(state);
   const s = steps[step];
   useEffect(() => {
@@ -27,22 +29,26 @@ export default function Tour({ state, step, setStep, onClose, go, openOrder }) {
   }, [step]);
   if (!s) return null;
   return (
-    <div className="tour">
-      <div className="row between">
-        <span className="tiny"><b>Guided demo</b> · step {step + 1} of {steps.length}</span>
-        <button className="tour-x" onClick={onClose} aria-label="Close guided demo">×</button>
+    <div className="beats">
+      <div className="beat-grid">
+        {steps.map((b, i) => (
+          <button key={i} className={`beat ${i === step ? 'on' : ''} ${i < step ? 'done' : ''}`} onClick={() => setStep(i)}>
+            <span className="beat-time">{TIMES[i]}</span>
+            <span className="beat-title">{i + 1}. {b.title}</span>
+          </button>
+        ))}
       </div>
-      <div className="tour-bar"><div style={{ width: `${((step + 1) / steps.length) * 100}%` }} /></div>
-      <h3>{s.title}</h3>
-      <p>{s.text}</p>
-      {s.action && (s.action.href ? (
-        <a className="btn sm" href={s.action.href} target="_blank" rel="noreferrer">{s.action.label}</a>
-      ) : (
-        <button className="btn sm" onClick={() => openOrder(s.action.open)}>{s.action.label}</button>
-      ))}
-      <div className="row gap tour-nav">
-        <button className="btn ghost sm" disabled={step === 0} onClick={() => setStep(step - 1)}>← Back</button>
-        {step < steps.length - 1 ? <button className="btn sm" onClick={() => setStep(step + 1)}>Next →</button> : <button className="btn sm" onClick={onClose}>Finish</button>}
+      <div className="beat-talk">
+        <p><b>Step {step + 1} talking point:</b> {s.text}</p>
+        <div className="row gap wrap">
+          {s.action && (s.action.href ? (
+            <a className="btn sm" href={s.action.href} target="_blank" rel="noreferrer">{s.action.label}</a>
+          ) : (
+            <button className="btn sm" onClick={() => openOrder(s.action.open)}>{s.action.label}</button>
+          ))}
+          <button className="btn ghost sm" disabled={step === 0} onClick={() => setStep(step - 1)}>← Back</button>
+          {step < steps.length - 1 && <button className="btn dark sm" onClick={() => setStep(step + 1)}>Next beat →</button>}
+        </div>
       </div>
     </div>
   );

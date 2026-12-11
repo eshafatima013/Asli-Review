@@ -13,7 +13,7 @@ export default function Start({ state, startTour, go }) {
           <p className="hero-sub">Real reviews, linked to real orders, for small Instagram and WhatsApp sellers in Pakistan.</p>
           <p>A buyer can see which reviews come from actual orders. The seller learns what keeps going wrong (like "size M runs tight") and fixes it before the next parcel ships.</p>
           <div className="row gap wrap" style={{ marginTop: 14 }}>
-            <button className="btn big" onClick={startTour}>▶ Start guided demo (11 steps)</button>
+            <button className="btn big" onClick={startTour}>▶ Start the 3-minute demo (11 beats)</button>
             <button className="btn ghost big" onClick={() => go('aws')}>☁ Where AWS is used</button>
           </div>
           <p className="tiny muted" style={{ marginTop: 10 }}>Demo shop "{state.settings.shopName}" and all buyers, orders and reviews are made up.</p>

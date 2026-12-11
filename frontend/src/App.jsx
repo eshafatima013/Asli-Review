@@ -54,6 +54,7 @@ function OwnerApp({ hash }) {
   const [openOrder, setOpenOrder] = useState(null);
   const [phoneOpen, setPhoneOpen] = useState(false);
   const [phoneOrder, setPhoneOrder] = useState(null);
+  const [menuOpen, setMenuOpen] = useState(false);
 
   const refresh = useCallback(async () => {
     try {
@@ -101,58 +102,52 @@ function OwnerApp({ hash }) {
   const pending = state.drafts.length;
   const openCases = state.caseMetrics.open;
 
+  const NAV2 = [
+    ['start', 'Start here'],
+    ['home', 'Dashboard'],
+    ...FEATURES.filter((f) => !f.external).map((f, i) => [f.id, `${i + 1}. ${f.name}`]),
+    ['aws', '☁ Built on AWS'],
+    ['products', 'Listings'],
+  ];
   return (
-    <div className={`shell ${phoneOpen ? 'with-phone' : ''}`}>
-      <header className="topbar">
-        <div className="brand">
-          <a className="logo" href="#/start"><span className="logo-star">★</span> AsliReview</a>
-          <span className="shop">{state.settings.shopName} · {state.settings.city}</span>
+    <div className={`app2 ${phoneOpen ? 'with-phone' : ''}`}>
+      <header className="topbar2">
+        <a className="logo" href="#/start"><span className="logo-star">★</span> AsliReview</a>
+        <div className="tb-mid">
+          <span className="pill demo" title="Every buyer, phone number, order and review in this demo is made up">Synthetic demo data</span>
+          {STATIC ? (
+            <a className="pill offline" href="#/aws" title="This online demo runs in your browser and makes no AWS calls. Click to see the AWS architecture.">Offline demo mode · no AWS calls</a>
+          ) : (
+            <a className={`pill ai ${state.ai.mode}`} href="#/aws" title={state.ai.lastError || ''}>AI: {state.ai.mode === 'bedrock' ? 'Claude on Amazon Bedrock' : 'offline rules'} · {state.storage === 'dynamodb' ? 'DynamoDB' : 'local data'}</a>
+          )}
         </div>
-        <div className="top-right">
-          <span className="pill demo" title="Every buyer, phone number, order and review in this demo is made up">Demo data · made-up</span>
-          {STATIC && <a className="pill offline" href="#/aws" title="This online demo runs in your browser and makes no AWS calls. Click to see the AWS architecture.">Offline demo mode · no AWS calls</a>}
-          <span className={`pill ai ${state.ai.mode}`} title={state.ai.lastError || (state.ai.mode === 'bedrock' ? `Model: ${state.ai.model} (${state.ai.region})` : 'Rules engine for Roman Urdu / Urdu / English')}>
-            AI: {state.ai.mode === 'bedrock' ? 'Claude on Amazon Bedrock' : 'offline rules'}
-          </span>
-          <span className="pill store" title="Where records and photos are stored">{state.storage === 'dynamodb' ? 'DynamoDB' : state.storage === 'local-file' ? 'Local file' : 'Browser demo'} · {state.photoStorage === 's3' ? 'S3 photos' : 'inline photos'}</span>
-          <a className="btn ghost sm" href="#/aws">☁ AWS</a>
-          <a className="btn sm" href="#/trust" target="_blank" rel="noreferrer">Public Trust Page</a>
+        <div className="tb-right">
           <button className="btn ghost sm" onClick={() => setPhoneOpen((v) => !v)}>📱 {phoneOpen ? 'Hide' : 'Buyer'} phone</button>
+          <a className="btn" href="#/trust" target="_blank" rel="noreferrer">Public Trust Page</a>
+          <button className="hamburger" aria-label="Menu" onClick={() => setMenuOpen((v) => !v)}>☰</button>
         </div>
       </header>
-      <nav className="sidenav">
-        <a href="#/start" className={view === 'start' ? 'active' : ''}><span className="ic">⌂</span>Start here</a>
-        <a href="#/home" className={view === 'home' ? 'active' : ''}><span className="ic">◉</span>Dashboard</a>
-        <button className="nav-tour" onClick={() => setTourStep(0)}>▶ Guided demo</button>
-        <div className="nav-group">Features</div>
-        {FEATURES.map((f, i) =>
-          f.external ? (
-            <a key={f.id} href="#/trust" target="_blank" rel="noreferrer"><span className="ic">{i + 1}</span>{f.name} ↗</a>
-          ) : (
-            <a key={f.id} href={`#/${f.id}`} className={view === f.id ? 'active' : ''}>
-              <span className="ic">{i + 1}</span>
-              {f.name}
-              {f.id === 'approvals' && pending > 0 && <span className="badge">{pending}</span>}
-              {f.id === 'cases' && openCases > 0 && <span className="badge red">{openCases}</span>}
-            </a>
-          )
-        )}
-        <div className="nav-group">More</div>
-        <a href="#/aws" className={`aws-nav ${view === 'aws' ? 'active' : ''}`}><span className="ic">☁</span>Built on AWS</a>
-        <a href="#/products" className={view === 'products' ? 'active' : ''}><span className="ic">▦</span>Product listings</a>
-        <div className="nav-foot">
-          <p className="tiny muted"><b>Owner approves every message.</b> WhatsApp is simulated: nothing is sent to a real number.</p>
-        </div>
+      <nav className={`navbar2 ${menuOpen ? 'open' : ''}`} onClick={() => setMenuOpen(false)}>
+        {NAV2.map(([id, label]) => (
+          <a key={id} href={`#/${id}`} className={`${view === id ? 'active' : ''} ${id === 'aws' ? 'aws' : ''}`}>
+            {label}
+            {id === 'approvals' && pending > 0 && <span className="badge">{pending}</span>}
+            {id === 'cases' && openCases > 0 && <span className="badge red">{openCases}</span>}
+          </a>
+        ))}
       </nav>
-      <main className="main">
-        <div className="demo-bar">
-          <button className="db-title" onClick={() => setTourStep(0)}><span className="db-play">▶</span> 3-Minute Hackathon Demo Guide</button>
-          <span className="db-sub">· Optional step-by-step presenter cues</span>
-          <div className="db-actions">
-            <button onClick={() => window.confirm('Reset all demo data?') && act(() => api('/demo/reset', { method: 'POST' }), 'Demo data reset')}>↺ Reset Demo</button>
-            <button className="db-strong" onClick={() => setTourStep(tourStep == null ? 0 : null)}>{tourStep == null ? 'Show 11 Demo Steps' : 'Hide Demo Steps'}</button>
+      <main className="main2">
+        <section className="demo-guide">
+          <div className="demo-bar">
+            <button className="db-title" onClick={() => setTourStep(tourStep == null ? 0 : null)}><span className="db-play">▶</span> 3-Minute Hackathon Demo Guide</button>
+            <span className="db-sub">· Optional step-by-step presenter cues</span>
+            <div className="db-actions">
+              <button onClick={() => window.confirm('Reset all demo data?') && act(() => api('/demo/reset', { method: 'POST' }), 'Demo data reset')}>↺ Reset Demo</button>
+              <button className="db-strong" onClick={() => setTourStep(tourStep == null ? 0 : null)}>{tourStep == null ? 'Show 11 Demo Beats' : 'Hide Demo Beats'}</button>
+            </div>
           </div>
-        </div>
+          {tourStep != null && <Tour state={state} step={tourStep} setStep={setTourStep} onClose={() => setTourStep(null)} go={ctx.go} openOrder={setOpenOrder} />}
+        </section>
         {view === 'start' && <Start {...ctx} startTour={() => setTourStep(0)} />}
         {view === 'home' && <Home {...ctx} />}
         {view === 'gap' && <GapPage {...ctx} />}
@@ -166,9 +161,12 @@ function OwnerApp({ hash }) {
         {view === 'approvals' && <Approvals {...ctx} />}
         {view === 'products' && <Products {...ctx} />}
       </main>
+      <footer className="footer2">
+        <span>AsliReview — Karobar, Redefined</span>
+        <span>Synthetic demo data · Owner approval required for customer outreach · <a href="#/aws">Built on AWS</a></span>
+      </footer>
       {phoneOpen && <Phone state={state} orderId={phoneOrder} setOrderId={setPhoneOrder} onClose={() => setPhoneOpen(false)} />}
       {openOrder && <OrderModal id={openOrder} {...ctx} onClose={() => setOpenOrder(null)} />}
-      {tourStep != null && <Tour state={state} step={tourStep} setStep={setTourStep} onClose={() => setTourStep(null)} go={ctx.go} openOrder={setOpenOrder} />}
       <Toasts />
     </div>
   );
