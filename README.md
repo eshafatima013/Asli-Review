@@ -161,5 +161,5 @@ offline Roman Urdu rules engine and demo data kept in your browser's localStorag
 npm --prefix frontend ci && npm --prefix frontend run build:static   # -> frontend/dist-static
 ```
 
-The `gh-pages` branch holds this build. The full AWS version (Lambda, DynamoDB, S3,
+The `docs/` folder holds this build (GitHub Pages: deploy from branch `main`, folder `/docs`). The full AWS version (Lambda, DynamoDB, S3,
 CloudFront, Claude on Bedrock) deploys with `scripts/deploy.sh`.
