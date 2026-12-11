@@ -105,7 +105,7 @@ function OwnerApp({ hash }) {
     <div className={`shell ${phoneOpen ? 'with-phone' : ''}`}>
       <header className="topbar">
         <div className="brand">
-          <span className="logo">AsliReview</span>
+          <a className="logo" href="#/start"><span className="logo-star">★</span> AsliReview</a>
           <span className="shop">{state.settings.shopName} · {state.settings.city}</span>
         </div>
         <div className="top-right">
@@ -116,11 +116,8 @@ function OwnerApp({ hash }) {
           </span>
           <span className="pill store" title="Where records and photos are stored">{state.storage === 'dynamodb' ? 'DynamoDB' : state.storage === 'local-file' ? 'Local file' : 'Browser demo'} · {state.photoStorage === 's3' ? 'S3 photos' : 'inline photos'}</span>
           <a className="btn ghost sm" href="#/aws">☁ AWS</a>
-          <a className="btn ghost sm" href="#/trust" target="_blank" rel="noreferrer">Public trust page ↗</a>
-          <button className="btn ghost sm" onClick={() => setPhoneOpen((v) => !v)}>{phoneOpen ? 'Hide' : 'Show'} buyer phone</button>
-          <button className="btn ghost sm" onClick={() => window.confirm('Reset all demo data?') && act(() => api('/demo/reset', { method: 'POST' }), 'Demo data reset')}>
-            Reset demo
-          </button>
+          <a className="btn sm" href="#/trust" target="_blank" rel="noreferrer">Public Trust Page</a>
+          <button className="btn ghost sm" onClick={() => setPhoneOpen((v) => !v)}>📱 {phoneOpen ? 'Hide' : 'Buyer'} phone</button>
         </div>
       </header>
       <nav className="sidenav">
@@ -148,6 +145,14 @@ function OwnerApp({ hash }) {
         </div>
       </nav>
       <main className="main">
+        <div className="demo-bar">
+          <button className="db-title" onClick={() => setTourStep(0)}><span className="db-play">▶</span> 3-Minute Hackathon Demo Guide</button>
+          <span className="db-sub">· Optional step-by-step presenter cues</span>
+          <div className="db-actions">
+            <button onClick={() => window.confirm('Reset all demo data?') && act(() => api('/demo/reset', { method: 'POST' }), 'Demo data reset')}>↺ Reset Demo</button>
+            <button className="db-strong" onClick={() => setTourStep(tourStep == null ? 0 : null)}>{tourStep == null ? 'Show 11 Demo Steps' : 'Hide Demo Steps'}</button>
+          </div>
+        </div>
         {view === 'start' && <Start {...ctx} startTour={() => setTourStep(0)} />}
         {view === 'home' && <Home {...ctx} />}
         {view === 'gap' && <GapPage {...ctx} />}

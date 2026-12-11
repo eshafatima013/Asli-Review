@@ -1,14 +1,14 @@
 // One place that says what each feature is, where it lives and which AWS services it uses.
 export const FEATURES = [
-  { id: 'orders', name: 'Orders & proof', alias: 'AsliProof', icon: '▤', what: 'Every order keeps its evidence in one timeline: the listing the buyer saw, a packing photo and the delivery record.', aws: ['DynamoDB', 'S3', 'Lambda'] },
-  { id: 'reviews', name: 'Verified reviews', alias: 'Order-linked labels', icon: '★', what: 'Buyers review through a one-time link after delivery. Each review shows which checks it passed, and AI reads Roman Urdu.', aws: ['Bedrock', 'Lambda', 'DynamoDB'] },
-  { id: 'gap', name: 'ExpectationGap', alias: 'Listing vs reality', icon: '◎', what: 'Compares what the listing promised with what buyers report, e.g. "7 of 10 size-M buyers say it is tight".', aws: ['Bedrock', 'Lambda'] },
-  { id: 'shield', name: 'CODShield', alias: 'Prevent returns', icon: '⚠', what: 'When a new order matches a known problem, it warns you before dispatch and drafts a size-check message.', aws: ['Lambda', 'Bedrock'] },
-  { id: 'batch', name: 'BatchWatch', alias: 'Bad batch finder', icon: '▦', what: 'Groups quality complaints by production batch to spot stock that needs checking.', aws: ['Lambda', 'DynamoDB'] },
-  { id: 'fair', name: 'FairFeedback', alias: 'Fair collection', icon: '⚖', what: 'Checks you invited every buyer to review, not only the happy ones.', aws: ['Lambda', 'DynamoDB'] },
-  { id: 'cases', name: 'Complaint cases', alias: 'ResolutionLoop', icon: '⟳', what: 'Tracks each complaint until the buyer confirms it is fixed. Bad reviews are never hidden.', aws: ['Bedrock', 'Lambda', 'DynamoDB'] },
-  { id: 'approvals', name: 'Approvals', alias: 'Owner in control', icon: '✉', what: 'Every message to a buyer waits here until you approve it. AI only drafts.', aws: ['Bedrock'] },
-  { id: 'trust', name: 'Public trust page', alias: 'What buyers see', icon: '✓', what: 'Verified rating, labelled reviews and how reviews were collected. No phone numbers.', aws: ['CloudFront', 'S3'], external: true },
+  { id: 'orders', name: 'Orders & proof', alias: 'Evidence Chain', head: 'See the full evidence behind every order', icon: '▤', what: 'Every order keeps its evidence in one timeline: the listing the buyer saw, a packing photo and the delivery record.', aws: ['DynamoDB', 'S3', 'Lambda'] },
+  { id: 'reviews', name: 'Verified reviews', alias: 'Order-Linked Labels', head: 'Reviews tied to real orders, labelled honestly', icon: '★', what: 'Buyers review through a one-time link after delivery. Each review shows which checks it passed, and AI reads Roman Urdu.', aws: ['Bedrock', 'Lambda', 'DynamoDB'] },
+  { id: 'gap', name: 'ExpectationGap', alias: 'Listing vs Reality', head: 'Find where the listing and reality don\u2019t match', icon: '◎', what: 'Compares what the listing promised with what buyers report, e.g. "7 of 10 size-M buyers say it is tight".', aws: ['Bedrock', 'Lambda'] },
+  { id: 'shield', name: 'CODShield', alias: 'Pre-Dispatch Prevention', head: 'Prevent repeat sizing surprises before the parcel ships', icon: '⚠', what: 'When a new order matches a known problem, it warns you before dispatch and drafts a size-check message.', aws: ['Lambda', 'Bedrock'] },
+  { id: 'batch', name: 'BatchWatch', alias: 'Batch Quality', head: 'Catch a bad production batch early', icon: '▦', what: 'Groups quality complaints by production batch to spot stock that needs checking.', aws: ['Lambda', 'DynamoDB'] },
+  { id: 'fair', name: 'FairFeedback', alias: 'Fair Collection', head: 'Prove you ask every buyer, not just the happy ones', icon: '⚖', what: 'Checks you invited every buyer to review, not only the happy ones.', aws: ['Lambda', 'DynamoDB'] },
+  { id: 'cases', name: 'Complaint cases', alias: 'ResolutionLoop', head: 'A complaint is closed only when the buyer says so', icon: '⟳', what: 'Tracks each complaint until the buyer confirms it is fixed. Bad reviews are never hidden.', aws: ['Bedrock', 'Lambda', 'DynamoDB'] },
+  { id: 'approvals', name: 'Approvals', alias: 'Owner in Control', head: 'AI drafts, you decide what gets sent', icon: '✉', what: 'Every message to a buyer waits here until you approve it. AI only drafts.', aws: ['Bedrock'] },
+  { id: 'trust', name: 'Public trust page', alias: 'What Buyers See', head: 'Show buyers the honest picture', icon: '✓', what: 'Verified rating, labelled reviews and how reviews were collected. No phone numbers.', aws: ['CloudFront', 'S3'], external: true },
 ];
 export const FEATURE = Object.fromEntries(FEATURES.map((f) => [f.id, f]));
 

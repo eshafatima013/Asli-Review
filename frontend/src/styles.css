@@ -541,3 +541,123 @@ textarea.code { width: 100%; font-family: ui-monospace, monospace; font-size: 12
 .arch-col { flex: 1; min-width: 0; }
 .arch-box b { font-size: 13px; }
 .arch-arrow { flex: none; font-size: 20px; }
+
+/* =========== Yellow-star theme (matches the AI Studio design) =========== */
+:root {
+  --bg: #fffbef;
+  --card: #ffffff;
+  --ink: #1c1917;
+  --muted: #78716c;
+  --line: #f3e6b8;
+  --brand: #1c1917;
+  --brand-2: #a16207;
+  --brand-soft: #fef9c3;
+  --gold: #facc15;
+  --gold-soft: #fef9c3;
+  --yellow: #facc15;
+  --yellow-2: #eab308;
+  --radius: 14px;
+  --shadow: 0 1px 2px rgba(120, 90, 0, 0.05), 0 6px 20px rgba(120, 90, 0, 0.06);
+  font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+body { background: var(--bg); }
+a { color: #a16207; }
+.btn { background: var(--yellow); color: #1c1917; border-radius: 10px; font-weight: 700; box-shadow: 0 1px 0 rgba(0,0,0,.06); }
+.btn:hover { background: var(--yellow-2); }
+.btn.ghost { background: #fff; color: #1c1917; border: 1px solid #ead9a0; }
+.btn.ghost:hover { background: #fffbeb; border-color: var(--yellow); }
+.btn:disabled { opacity: .5; }
+
+/* top bar: light, star logo, yellow CTA */
+.topbar { background: #fffdf7; color: var(--ink); border-bottom: 1px solid var(--line); height: 64px; }
+.shell { grid-template-rows: 64px 1fr; }
+.topbar .btn.ghost { color: var(--ink); border-color: #ead9a0; background: #fff; }
+.topbar .btn.ghost:hover { background: #fffbeb; }
+.logo { color: var(--ink); font-size: 22px; font-weight: 800; letter-spacing: -0.02em; text-decoration: none !important; display: inline-flex; align-items: center; gap: 6px; }
+.logo::before { content: none; }
+.logo-star { color: var(--yellow); font-size: 26px; -webkit-text-stroke: 1px #ca8a04; }
+.shop { color: var(--muted); opacity: 1; }
+.pill { background: #f5f0e1; color: #57534e; }
+.pill.demo { background: var(--yellow); color: #1c1917; }
+.pill.offline { background: #fff; color: #a16207; border: 1px solid #f3c64b; }
+.pill.ai.bedrock { background: #ff9900; color: #1c1917; }
+.logo.big { color: var(--ink); }
+
+/* side menu */
+.sidenav { background: #fffdf7; border-right: 1px solid var(--line); top: 64px; height: calc(100vh - 64px); }
+.sidenav a:hover { background: #fef9c3; }
+.sidenav a.active { background: var(--yellow); color: #1c1917; font-weight: 700; }
+.sidenav a.active .ic { opacity: 1; }
+.nav-tour { background: #1c1917; color: #facc15; }
+.aws-nav { color: #c2410c !important; }
+.badge { background: var(--yellow); color: #1c1917; }
+
+/* demo guide bar */
+.demo-bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 0 0 14px; margin-bottom: 20px; border-bottom: 1px solid #f3d873; max-width: 1280px; }
+.demo-bar button { background: none; border: 0; cursor: pointer; font: inherit; padding: 0; }
+.db-title { font-weight: 700; font-size: 15px; color: var(--ink); display: inline-flex; align-items: center; gap: 8px; }
+.db-play { color: #eab308; }
+.db-sub { color: #a8a29e; }
+.db-actions { display: flex; gap: 22px; margin-left: auto; }
+.db-actions button { color: #78716c; font-weight: 500; }
+.db-actions button.db-strong { color: #a16207; font-weight: 700; }
+
+/* feature headers: mono kicker + big headline */
+.feature-head { background: transparent; border: 0; box-shadow: none; padding: 4px 0 18px; border-bottom: 1px solid #f3e6b8; border-radius: 0; align-items: flex-end; gap: 24px; }
+.fh-kicker { font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; color: #a16207; font-size: 14px; font-weight: 600; margin-bottom: 8px; }
+.fh-title { font-size: 40px; line-height: 1.12; font-weight: 800; letter-spacing: -0.025em; max-width: 760px; }
+.feature-head p { color: #57534e; font-size: 16px; margin: 10px 0 10px; }
+.fh-actions .btn { padding: 12px 18px; font-size: 14px; }
+.fh-icon, .fh-alias { display: none; }
+
+/* cards: white with soft yellow border */
+.card, .kpi, .feature-card, .case, .pub-product, .pub-review, .label-legend { border: 1px solid #f6df8f; border-radius: 16px; }
+.card-head h3 { font-size: 16px; }
+.kpi-value { color: var(--ink); }
+.kpi.warn .kpi-value { color: #ca8a04; }
+.briefing { background: linear-gradient(180deg, #fffbea, #fff); border-color: #f3d873; }
+.alert { background: #fff7e0; border-left-color: #eab308; }
+.alert.done { background: #f0fdf4; border-left-color: #16a34a; }
+.tabs button.active { background: var(--yellow); color: #1c1917; border-color: var(--yellow); }
+.tabs button.active .muted { color: #57534e; }
+.table th { background: #fffbeb; }
+.table tbody tr:hover { background: #fffdf2; }
+.chip.stage, .chip.st-dispatched { background: #fef3c7; color: #92400e; }
+.seller-resp, .fix-box, .confirm-box { background: #fef9c3; }
+.stars { color: #eab308; }
+.star-pick button.on { color: #facc15; }
+.signal { border-color: #f6df8f; }
+.draft-card { border-color: #facc15; background: #fffdf3; }
+.bar > div { background: #eab308; }
+.tour { border-color: #facc15; }
+.tour-bar div { background: #facc15; }
+
+/* start page hero: light and sunny */
+.hero { background: linear-gradient(135deg, #fffbea 0%, #fef3c7 100%); color: var(--ink); border: 1px solid #f6df8f; }
+.hero h1 { color: var(--ink); font-size: 44px; letter-spacing: -0.03em; }
+.hero h1::before { content: '★ '; color: #facc15; -webkit-text-stroke: 1px #ca8a04; }
+.hero p { color: #57534e; }
+.hero .muted { color: #a8a29e; }
+.hero-sub { color: var(--ink); font-size: 20px; }
+.hero .btn:not(.ghost) { background: var(--yellow); color: #1c1917; }
+.hero .btn.ghost { color: var(--ink); border-color: #e7c65a; background: #fff; }
+.hero-steps { background: #fff; border: 1px solid #f6df8f; }
+.hero-steps ol { color: #57534e; }
+.hero-steps b { color: var(--ink); }
+.fc-num { background: var(--yellow); color: #1c1917; }
+.fc-alias, .fc-go, .fc-icon { color: #a16207; }
+.feature-card:hover { border-color: #eab308; }
+.mode-banner { background: #fffbeb; border-color: #f3c64b; color: #78350f; }
+
+/* public pages */
+.pub-logo { background: var(--yellow); color: #1c1917; }
+.pub-stats { border-color: #f6df8f; }
+.why { background: #fefce8; color: #44403c; border: 1px solid #f6df8f; }
+.facts b, .fair-grid b { color: #a16207; }
+.dist-bar div { background: #facc15; }
+.big-check { background: #facc15; color: #1c1917; }
+.wa-head { background: #1c1917; }
+.wa-av { background: var(--yellow); }
+.toast { background: #1c1917; }
+.toast.warn { background: #a16207; }
+@media (max-width: 820px) { .fh-title { font-size: 28px; } .hero h1 { font-size: 32px; } }

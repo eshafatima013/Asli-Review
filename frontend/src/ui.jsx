@@ -109,21 +109,23 @@ export const AwsChip = ({ id }) => (
   </a>
 );
 
-// Header used on every feature page: what it is, in one line, and which AWS services do the work.
+// Header used on every feature page: "04. CODShield — Pre-Dispatch Prevention", a headline, what it does, and its AWS services.
+import { FEATURES } from './features.js';
 export function FeatureHead({ id, children }) {
   const f = FEATURE[id];
+  const n = String(FEATURES.findIndex((x) => x.id === id) + 1).padStart(2, '0');
   return (
     <div className="feature-head">
-      <div className="fh-icon">{f.icon}</div>
       <div className="grow">
-        <h1>{f.name} <span className="fh-alias">{f.alias}</span></h1>
+        <div className="fh-kicker">{n}. {f.name} — {f.alias}</div>
+        <h1 className="fh-title">{f.head}</h1>
         <p>{f.what}</p>
         <div className="row gap wrap fh-aws">
           <span className="tiny muted">Runs on:</span>
           {f.aws.map((a) => <AwsChip key={a} id={a} />)}
         </div>
       </div>
-      {children && <div className="row gap">{children}</div>}
+      {children && <div className="row gap wrap fh-actions">{children}</div>}
     </div>
   );
 }

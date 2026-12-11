@@ -15,7 +15,7 @@ export default function Shield({ state, act, openOrder, go }) {
   };
   return (
     <div className="page">
-      <FeatureHead id="shield" />
+      <FeatureHead id="shield"><button className="btn" onClick={() => testOrder('M')}>🛡 Simulate New Size M Order</button></FeatureHead>
       <div className="grid-2">
         <Section title="1. Known issues you confirmed">
           {!issues.length && (
