@@ -74,7 +74,7 @@ const CITIES = ['Lahore', 'Karachi', 'Islamabad', 'Faisalabad', 'Multan', 'Rawal
 // opts: via ('invite' default | 'seller_entry'), noConfirm, seller (delivery reported by seller), buyerPhoto (colour), noPack
 const REVIEWS = [
   // K12 size M: 6 of 9 say tight
-  ['K12', 'M', 'B-08', 3, 'Quality achi hai lekin size bohat tight hai. M liya tha, chest pe phansa hua hai.'],
+  ['K12', 'M', 'B-08', 3, 'Quality achi hai lekin size bohat tight hai. M liya tha, chest pe phansa hua hai.', { buyerPhotoUrl: 'img/kurta-buyer.jpg' }],
   ['K12', 'M', 'B-07', 3, 'Kurta khoobsurat hai magar fitting tight hai, M mein bhi chota lag raha hai'],
   ['K12', 'M', 'B-07', 2, 'Size chart ke hisaab se M order kiya, shoulders pe size tight hai. Exchange chahiye.'],
   ['K12', 'M', 'B-07', 3, 'Beautiful embroidery but it runs small. Medium feels like a small, very tight on the chest.'],
@@ -138,7 +138,7 @@ export async function seed() {
   let orderNo = 1001;
   const products = PRODUCTS.map((p) => ({
     ...p,
-    image: garmentSvg(p.kind, p.color, p.id === 'S03' ? '#c9a24a' : '#d4a531', 'Listing photo (demo)'),
+    image: p.id === 'K12' ? 'img/kurta-listing.jpg' : garmentSvg(p.kind, p.color, p.id === 'S03' ? '#c9a24a' : '#d4a531', 'Listing photo (demo)'),
     claims: claimsRules(p.listing),
     claimsSource: 'rules',
     version: 1,
@@ -179,7 +179,7 @@ export async function seed() {
     const steps = opts.upTo || 'delivered';
     const span = Math.min(3, ageDays * 0.85); // days from order to delivery, never in the future
     if (!opts.noPack && n % 5 !== 0 && steps !== 'placed') {
-      o.packing = { photo: { url: parcelSvg(id), key: null }, at: iso(created + 0.2 * span * day) };
+      o.packing = { photo: { url: pid === 'K12' ? 'img/kurta-packing.jpg' : parcelSvg(id), key: null }, at: iso(created + 0.2 * span * day) };
       o.timeline.push({ type: 'packing_photo', at: o.packing.at, source: 'seller', text: 'Packing photo attached before dispatch' });
       o.status = 'packed';
     } else if (steps !== 'placed') o.status = 'packed';
@@ -222,8 +222,8 @@ export async function seed() {
       rating,
       text,
       tags: pid === 'K12' && i % 2 === 0 ? { usualSize: size, fitPref: i % 4 === 0 ? 'relaxed' : 'regular' } : {},
-      photo: opts.buyerPhoto ? { url: garmentSvg(P[pid].kind, opts.buyerPhoto, '#d4a531', 'Buyer photo (demo)'), key: null } : null,
-      consent: { quote: true, photo: !!opts.buyerPhoto },
+      photo: opts.buyerPhotoUrl ? { url: opts.buyerPhotoUrl, key: null } : opts.buyerPhoto ? { url: garmentSvg(P[pid].kind, opts.buyerPhoto, '#d4a531', 'Buyer photo (demo)'), key: null } : null,
+      consent: { quote: true, photo: !!(opts.buyerPhoto || opts.buyerPhotoUrl) },
       analysis,
       createdAt: at,
     };

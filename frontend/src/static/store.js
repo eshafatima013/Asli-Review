@@ -1,7 +1,7 @@
 // Browser storage for the static (GitHub Pages) demo: same interface as the
 // backend FileStore, kept in localStorage so each visitor gets their own copy.
 const COLLECTIONS = ['settings', 'products', 'orders', 'reviews', 'cases', 'issues', 'drafts', 'messages', 'activity'];
-const KEY = 'aslireview-demo-db';
+const KEY = 'aslireview-demo-db-v2';
 
 class BrowserStore {
   constructor() {
