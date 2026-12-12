@@ -10,7 +10,6 @@ import { GapPage, BatchPage, FairPage } from './views/Insights.jsx';
 import Start from './views/Start.jsx';
 import Aws from './views/Aws.jsx';
 import Shield from './views/Shield.jsx';
-import Tour from './views/Tour.jsx';
 import Cases from './views/Cases.jsx';
 import Approvals from './views/Approvals.jsx';
 import Products from './views/Products.jsx';
@@ -44,11 +43,7 @@ const ALIAS = { insights: 'gap' };
 function OwnerApp({ hash }) {
   const raw = (hash.match(/^#\/(\w+)/) || [])[1] || 'start';
   const view = ALIAS[raw] || raw;
-  const [tourStep, setTourStep] = useState(() => (localStorage.getItem('ar-tour') != null ? +localStorage.getItem('ar-tour') : null));
-  useEffect(() => {
-    if (tourStep == null) localStorage.removeItem('ar-tour');
-    else localStorage.setItem('ar-tour', String(tourStep));
-  }, [tourStep]);
+  useEffect(() => { localStorage.removeItem('ar-tour'); }, []);
   const [state, setState] = useState(null);
   const [error, setError] = useState(null);
   const [openOrder, setOpenOrder] = useState(null);
@@ -122,6 +117,7 @@ function OwnerApp({ hash }) {
           )}
         </div>
         <div className="tb-right">
+          <button className="btn ghost sm" title="Reset all demo data" onClick={() => window.confirm('Reset all demo data?') && act(() => api('/demo/reset', { method: 'POST' }), 'Demo data reset')}>↺ Reset demo</button>
           <button className="btn ghost sm" onClick={() => setPhoneOpen((v) => !v)}>📱 {phoneOpen ? 'Hide' : 'Buyer'} phone</button>
           <a className="btn" href="#/trust" target="_blank" rel="noreferrer">Public Trust Page</a>
           <button className="hamburger" aria-label="Menu" onClick={() => setMenuOpen((v) => !v)}>☰</button>
@@ -137,18 +133,7 @@ function OwnerApp({ hash }) {
         ))}
       </nav>
       <main className="main2">
-        <section className="demo-guide">
-          <div className="demo-bar">
-            <button className="db-title" onClick={() => setTourStep(tourStep == null ? 0 : null)}><span className="db-play">▶</span> 3-Minute Hackathon Demo Guide</button>
-            <span className="db-sub">· Optional step-by-step presenter cues</span>
-            <div className="db-actions">
-              <button onClick={() => window.confirm('Reset all demo data?') && act(() => api('/demo/reset', { method: 'POST' }), 'Demo data reset')}>↺ Reset Demo</button>
-              <button className="db-strong" onClick={() => setTourStep(tourStep == null ? 0 : null)}>{tourStep == null ? 'Show 11 Demo Beats' : 'Hide Demo Beats'}</button>
-            </div>
-          </div>
-          {tourStep != null && <Tour state={state} step={tourStep} setStep={setTourStep} onClose={() => setTourStep(null)} go={ctx.go} openOrder={setOpenOrder} />}
-        </section>
-        {view === 'start' && <Start {...ctx} startTour={() => setTourStep(0)} />}
+        {view === 'start' && <Start {...ctx} />}
         {view === 'home' && <Home {...ctx} />}
         {view === 'gap' && <GapPage {...ctx} />}
         {view === 'shield' && <Shield {...ctx} />}

@@ -85,15 +85,15 @@ export default function Home({ state, go, openOrder, act }) {
 
         <div className="stack">
           {demoOrder && (
-            <Section title="Live demo" className="demo-card">
+            <Section title="Just delivered" className="demo-card">
               <p>
-                <b>{demoOrder.id}</b> ({demoOrder.productTitle}, size {demoOrder.variant.size}) was just delivered to {demoOrder.buyer.name}. Open the review link as the buyer:
+                <b>{demoOrder.id}</b> ({demoOrder.productTitle}, size {demoOrder.variant.size}) was just delivered to {demoOrder.buyer.name}. A one-time review link was sent.
               </p>
               <div className="row gap wrap" style={{ marginTop: 8 }}>
                 <a className="btn sm" href={fullLink(`/#/r/${demoOrder.invite?.token}`)} target="_blank" rel="noreferrer">Open buyer review link ↗</a>
                 <button className="btn ghost sm" onClick={() => openOrder(demoOrder.id)}>See evidence timeline</button>
               </div>
-              <p className="tiny muted" style={{ marginTop: 6 }}>Phone confirmation digits for this made-up buyer: <b>{demoOrder.buyer.phone.slice(-4)}</b></p>
+              <p className="tiny muted" style={{ marginTop: 6 }}>Buyer phone ends in <b>{demoOrder.buyer.phone.slice(-4)}</b></p>
             </Section>
           )}
           <Section title="Signals" right={<button className="btn ghost sm" onClick={() => go('insights')}>Open insights</button>}>

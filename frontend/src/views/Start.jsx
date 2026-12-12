@@ -3,8 +3,7 @@ import { STATIC, fullLink } from '../api.js';
 import { FEATURES } from '../features.js';
 import { AwsChip } from '../ui.jsx';
 
-export default function Start({ state, startTour, go }) {
-  const demo = state.orders.find((o) => o.demoNote);
+export default function Start({ state, go }) {
   return (
     <div className="page start">
       <div className="hero">
@@ -13,7 +12,7 @@ export default function Start({ state, startTour, go }) {
           <p className="hero-sub">Real reviews, linked to real orders, for small Instagram and WhatsApp sellers in Pakistan.</p>
           <p>A buyer can see which reviews come from actual orders. The seller learns what keeps going wrong (like "size M runs tight") and fixes it before the next parcel ships.</p>
           <div className="row gap wrap" style={{ marginTop: 14 }}>
-            <button className="btn big" onClick={startTour}>▶ Start the 3-minute demo (11 beats)</button>
+            <button className="btn big" onClick={() => go('home')}>Open the dashboard</button>
             <button className="btn ghost big" onClick={() => go('aws')}>☁ Where AWS is used</button>
           </div>
           <p className="tiny muted" style={{ marginTop: 10 }}>Demo shop "{state.settings.shopName}" and all buyers, orders and reviews are made up.</p>
@@ -59,9 +58,6 @@ export default function Start({ state, startTour, go }) {
           <span className="fc-go">Open →</span>
         </a>
       </div>
-      {demo && !demo.reviewId && (
-        <p className="tiny muted">Quick try: <a href={fullLink(`/#/r/${demo.invite?.token}`)} target="_blank" rel="noreferrer">open Hira's review link</a> (confirmation digits 4050).</p>
-      )}
     </div>
   );
 }
